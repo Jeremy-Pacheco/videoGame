@@ -1,54 +1,125 @@
-# React + TypeScript + Vite
+# 🎮 Vampire Survivors Clone
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
-Currently, two official plugins are available:
+Un juego de acción y supervivencia inspirado en Vampire Survivors, desarrollado con TypeScript, Canvas API y Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🌟 Características
 
-## React Compiler
+- **Movimiento fluido**: Controla a tu personaje con WASD o las flechas del teclado
+- **Disparo automático**: Los proyectiles se lanzan automáticamente hacia el enemigo más cercano
+- **Sistema de enemigos**: Los enemigos aparecen desde los bordes y persiguen al jugador
+- **Sistema de experiencia**: Recoge orbes de experiencia para subir de nivel
+- **Progresión**: El jugador mejora su velocidad y vida al subir de nivel
+- **Dificultad creciente**: Los enemigos aparecen más rápido y son más fuertes con el tiempo
+- **Interfaz informativa**: Muestra nivel, puntuación, tiempo, enemigos y barras de vida/experiencia
+- **Sistema de pausa**: Pausa el juego en cualquier momento
+- **Game Over**: Reinicia el juego después de perder
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🕹️ Controles
 
-## Expanding the ESLint configuration
+| Acción | Teclas |
+|--------|--------|
+| Movimiento | `WASD` o `Flechas` |
+| Pausar | `P` o `ESC` |
+| Reiniciar (tras Game Over) | `R` |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🚀 Instalación
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+```bash
+# Instalar dependencias
+pnpm install
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+# Iniciar servidor de desarrollo
+pnpm dev
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Compilar para producción
+pnpm build
+
+# Vista previa de la compilación
+pnpm preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 📁 Estructura del Proyecto
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```
+src/
+├── main.ts                 # Punto de entrada y game loop
+├── style.css              # Estilos globales
+└── models/
+    ├── Player.ts          # Clase del jugador
+    ├── Enemy.ts           # Clase de enemigos
+    ├── Projectile.ts      # Clase de proyectiles
+    ├── ExperienceOrb.ts   # Clase de orbes de experiencia
+    ├── Game.ts            # Lógica principal del juego
+    └── Square.ts          # [Legacy] Clase de ejemplo
+```
+
+## 🎯 Mecánicas del Juego
+
+### Jugador
+- Vida inicial: 100 HP
+- Velocidad base: 4
+- Mejoras por nivel: +10 HP máxima, +0.2 velocidad
+- Experiencia requerida aumenta un 50% por nivel
+
+### Enemigos
+- Aparecen desde los bordes del canvas
+- Persiguen al jugador constantemente
+- Dificultad aumenta cada 30 segundos
+- Dejan orbes de experiencia al ser derrotados
+
+### Proyectiles
+- Disparo automático cada 500ms
+- Apuntan al enemigo más cercano
+- Daño escala con el nivel del jugador
+
+### Sistema de Progresión
+- Recoge orbes verdes para ganar experiencia
+- Los orbes son atraídos al jugador en un rango de 100 unidades
+- Sube de nivel para mejorar tus estadísticas
+
+## 🛠️ Tecnologías
+
+- **TypeScript**: Tipado estático para mayor robustez
+- **Canvas API**: Renderizado 2D de alto rendimiento
+- **Vite**: Build tool rápido y moderno
+- **ESLint**: Linting y análisis de código
+
+## 📝 Desarrollo
+
+El juego utiliza:
+- Patrón de clases orientado a objetos
+- Game loop con `requestAnimationFrame`
+- Detección de colisiones circular
+- Canvas de pantalla completa responsive
+
+## 🎨 Paleta de Colores
+
+- Fondo: `#1a1a2e` (azul oscuro)
+- Jugador: `#4a90d9` (azul)
+- Enemigos: Tonos rojos (escalando con nivel)
+- Proyectiles: `#ffeb3b` (amarillo)
+- Experiencia: `#00e676` (verde)
+
+## 📊 Próximas Mejoras
+
+- [ ] Múltiples tipos de armas
+- [ ] Power-ups y mejoras
+- [ ] Sonidos y música
+- [ ] Diferentes tipos de enemigos
+- [ ] Sistema de oleadas/waves
+- [ ] Tablero de puntuaciones
+- [ ] Efectos de partículas
+- [ ] Jefes (bosses)
+
+## 📄 Licencia
+
+Este proyecto es de código abierto y está disponible bajo la licencia MIT.
+
+<!-- import reactDom from 'eslint-plugin-react-dom'
 
 export default defineConfig([
   globalIgnores(['dist']),
@@ -70,4 +141,4 @@ export default defineConfig([
     },
   },
 ])
-```
+``` -->
